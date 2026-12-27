@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Techora — Smart Tech Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- 1. Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">T</span>
+        <span class="brand-name">Techora</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#featured" class="nav-link">Shop</a>
+        <a href="#promo-watches" class="nav-link active-pill">Watches</a>
+        <a href="#promo-audio" class="nav-link">Audio</a>
+        <a href="#how-it-works" class="nav-link">Checkout</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn cart-trigger" id="cartOpenBtn" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar Dropdown -->
+    <div class="search-bar-wrap" id="searchBarWrap" hidden>
+      <div class="container">
+        <input type="search" id="searchInput" class="search-input"
+          placeholder="Search watches, headphones, speakers..." />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="eyebrow eyebrow-accent">SMART TECH STORE</span>
+            <h1 class="hero-title">
+              Tech you'll <span class="text-accent">love,</span><br />
+              delivered fast.
+            </h1>
+            <p class="hero-subtitle">
+              Smart watches, headphones, phones and everyday gadgets. Pick your favorites and finish your order in one
+              WhatsApp message.
+            </p>
+            <div class="hero-buttons">
+              <a href="#featured" class="btn btn-dark">Shop now</a>
+              <a href="#promo-watches" class="btn btn-white">Explore watches</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-value">20+</span>
+                <span class="stat-label">Products</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">4.8&#9733;</span>
+                <span class="stat-label">Average rating</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">24h</span>
+                <span class="stat-label">Fast shipping</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="floating-badge badge-top-left">
+              <span class="badge-small">Limited offer</span>
+              <strong class="badge-highlight">35% OFF</strong>
+            </div>
+
+            <div class="hero-image-frame">
+              <div class="product-placeholder watch-hero-art" aria-label="Smartwatch preview"></div>
+            </div>
+
+            <div class="floating-badge badge-bottom-right">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <span class="badge-small">Loved by 5,000+ customers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Promo Category Cards -->
+    <section class="section">
+      <div class="container">
+        <div class="promo-grid">
+          <article id="promo-watches" class="promo-card promo-light">
+            <div class="promo-text">
+              <span class="eyebrow eyebrow-accent">BEST DEAL</span>
+              <h2>Edge-to-edge screens</h2>
+              <p>Full-screen smart watches with all-day battery.</p>
+              <a href="#featured" class="btn btn-dark" data-filter="Watches">Shop watches</a>
+            </div>
+            <div class="promo-media">
+              <div class="promo-img-box promo-img-light"></div>
+            </div>
+          </article>
+
+          <article id="promo-audio" class="promo-card promo-dark">
+            <div class="promo-text">
+              <span class="eyebrow eyebrow-accent">NEW ARRIVAL</span>
+              <h2>Sound that moves you</h2>
+              <p>Wireless earbuds and headphones with deep bass.</p>
+              <a href="#featured" class="btn btn-white" data-filter="Audio">Shop audio</a>
+            </div>
+            <div class="promo-media">
+              <div class="promo-img-box promo-img-dark"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Collection -->
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Featured collection</h2>
+            <p class="section-desc">Hand-picked favorites from our customers</p>
+          </div>
+          <div class="filter-pills">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Watches">Watches</button>
+            <button class="filter-btn" data-category="Audio">Audio</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Product 1 -->
+          <article class="product-card" data-id="1" data-name="Pulse Ultra Smartwatch" data-price="199"
+            data-category="Watches">
+            <div class="product-thumb thumb-watch">
+              <span class="tag tag-accent">New</span>
+              <span class="tag tag-category">Watches</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Pulse Ultra Smartwatch</h3>
+              <div class="product-meta">
+                <span class="rating"><span class="star">&#9733;</span> 4.9 (1.4k reviews)</span>
+                <span class="price">$199</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-light btn-sm add-to-cart-btn">Add to Cart</button>
+                <button class="btn btn-dark btn-sm view-product-btn">View</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card" data-id="2" data-name="Silence ANC Max" data-price="249" data-category="Audio">
+            <div class="product-thumb thumb-headphones">
+              <span class="tag tag-accent">Hot</span>
+              <span class="tag tag-category">Audio</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Silence ANC Max</h3>
+              <div class="product-meta">
+                <span class="rating"><span class="star">&#9733;</span> 4.9 (2.3k reviews)</span>
+                <span class="price">$249</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-light btn-sm add-to-cart-btn">Add to Cart</button>
+                <button class="btn btn-dark btn-sm view-product-btn">View</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card" data-id="3" data-name="Buds Air Pro" data-price="129" data-category="Audio">
+            <div class="product-thumb thumb-earbuds">
+              <span class="tag tag-accent">Hot</span>
+              <span class="tag tag-category">Audio</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Buds Air Pro</h3>
+              <div class="product-meta">
+                <span class="rating"><span class="star">&#9733;</span> 4.8 (2.0k reviews)</span>
+                <span class="price">$129</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-light btn-sm add-to-cart-btn">Add to Cart</button>
+                <button class="btn btn-dark btn-sm view-product-btn">View</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product-card" data-id="4" data-name="Boom Portable Speaker" data-price="79"
+            data-category="Audio">
+            <div class="product-thumb thumb-speaker">
+              <span class="tag tag-accent">Hot</span>
+              <span class="tag tag-category">Audio</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Boom Portable Speaker</h3>
+              <div class="product-meta">
+                <span class="rating"><span class="star">&#9733;</span> 4.7 (1.5k reviews)</span>
+                <span class="price">$79</span>
+              </div>
+              <div class="product-actions">
+                <button class="btn btn-light btn-sm add-to-cart-btn">Add to Cart</button>
+                <button class="btn btn-dark btn-sm view-product-btn">View</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Season Sale Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="sale-banner">
+          <div class="sale-content">
+            <span class="eyebrow eyebrow-sale">SEASON SALE</span>
+            <h2>Upgrade your everyday carry</h2>
+            <p>Save up to 35% on selected gadgets this month. Limited stock, so don't wait too long.</p>
+            <a href="#featured" class="btn btn-accent">Grab the deals</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How Ordering Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-title">How ordering works</h2>
+          <p class="section-desc">Three simple steps, no account needed</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Pick your products</h3>
+            <p>Browse, search and filter by category or price.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Add to cart</h3>
+            <p>Your cart is saved in your browser, so it's still there when you come back.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Checkout on WhatsApp</h3>
+            <p>Fill in your details and we send the full order to our WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Newsletter Signup -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="newsletter-text">
+            <h2>Ready to get our new stuff?</h2>
+            <p>Join the list and be the first to hear about launches and deals.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Your email" required aria-label="Your email" />
+            <button type="submit" class="btn btn-dark">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand">
+            <span class="brand-badge">T</span>
+            <span class="brand-name">Techora</span>
+          </a>
+          <p>Smart gadgets for everyday life. A demo store built with plain HTML, CSS and a little JavaScript.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#featured">Watches</a></li>
+            <li><a href="#featured">Audio</a></li>
+            <li><a href="#featured">Phones</a></li>
+            <li><a href="#featured">Accessories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#featured">All products</a></li>
+            <li><a href="#" id="footerCheckoutLink">Checkout</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#how-it-works">Shipping</a></li>
+            <li><a href="#how-it-works">Returns</a></li>
+            <li><a href="#how-it-works">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Techora. Student project, not a real store.</span>
+        <span>Photos from Unsplash</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer & WhatsApp Checkout -->
+  <div class="drawer-overlay" id="cartOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" hidden>
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button class="icon-btn" id="cartCloseBtn" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <p class="empty-cart-msg">Your cart is currently empty.</p>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+
+      <form id="whatsappCheckoutForm" class="checkout-form">
+        <input type="text" id="customerName" placeholder="Your Full Name" required />
+        <input type="text" id="customerAddress" placeholder="Delivery Address" required />
+        <button type="submit" class="btn btn-dark btn-full">Checkout on WhatsApp</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
